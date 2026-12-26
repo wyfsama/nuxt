@@ -518,6 +518,16 @@ describe('createUseFetch', () => {
     expect(data.value).toEqual({ variant: 'call' })
   })
 
+  it('should map `cache: false` to `no-store`', async () => {
+    const customFetch = vi.fn().mockResolvedValue({ ok: true })
+
+    await useFetch('/api/test', { key: 'cache-false', cache: false, $fetch: customFetch as unknown as typeof $fetch })
+
+    expect(customFetch).toHaveBeenCalledOnce()
+    const options = customFetch.mock.calls[0]![1]
+    expect(options.cache).toBe('no-store')
+  })
+
   it('should not pass `key` or `$fetch` on to the request', async () => {
     const customFetch = vi.fn().mockResolvedValue({ ok: true })
 
